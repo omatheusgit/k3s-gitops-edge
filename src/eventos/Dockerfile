@@ -1,9 +1,9 @@
-FROM python:3.13-slim AS deps
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS deps
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir --target /deps -r requirements.txt
 
-FROM python:3.13-slim
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 # Correcoes de seguranca do Debian e sem pip em runtime: as dependencias ja
 # vieram prontas do estagio anterior, e o pip traz bibliotecas vendorizadas
 # que so aumentam a superficie de ataque.
